@@ -1,0 +1,243 @@
+.calculator-container {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  font-family: 'Arial', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.theme-default {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.theme-dark {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: #ecf0f1;
+}
+
+.theme-pastel {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  color: #333;
+}
+
+.theme-neon {
+  background: linear-gradient(135deg, #00dbde 0%, #fc00ff 100%);
+  color: #fff;
+}
+
+.calculator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calculator-header h1 {
+  margin: 0;
+  font-size: 1.5em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 25px;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.calculator {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.display-container {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: right;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.operation-display {
+  font-size: 0.9em;
+  opacity: 0.7;
+  min-height: 20px;
+  margin-bottom: 5px;
+}
+
+.display {
+  font-size: 2.5em;
+  font-weight: bold;
+  word-wrap: break-word;
+  transition: all 0.2s ease;
+}
+
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 20px 0;
+  font-size: 1.2em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.btn:active::after {
+  width: 100px;
+  height: 100px;
+}
+
+.number {
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+}
+
+.number:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.operation {
+  background: rgba(255, 215, 0, 0.3);
+  color: inherit;
+}
+
+.operation:hover {
+  background: rgba(255, 215, 0, 0.5);
+}
+
+.equals {
+  background: rgba(50, 205, 50, 0.4);
+  color: inherit;
+  grid-row: span 2;
+}
+
+.equals:hover {
+  background: rgba(50, 205, 50, 0.6);
+}
+
+.clear, .backspace {
+  background: rgba(255, 99, 71, 0.4);
+  color: inherit;
+}
+
+.clear:hover, .backspace:hover {
+  background: rgba(255, 99, 71, 0.6);
+}
+
+.decimal {
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+}
+
+.decimal:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+.history {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  padding: 15px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.history h3 {
+  margin: 0 0 10px 0;
+  font-size: 1em;
+  opacity: 0.8;
+}
+
+.history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history li {
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9em;
+}
+
+.calculator-footer {
+  text-align: center;
+  margin-top: 15px;
+  opacity: 0.7;
+  font-size: 0.9em;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.btn:active {
+  animation: pop 0.1s ease;
+}
+
+@media (max-width: 480px) {
+  .calculator-container {
+    margin: 10px;
+    padding: 15px;
+  }
+  
+  .display {
+    font-size: 2em;
+  }
+  
+  .btn {
+    padding: 15px 0;
+    font-size: 1.1em;
+  }
+}
